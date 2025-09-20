@@ -1,0 +1,881 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+  transition: .2s linear;
+  font-family: 'Segoe UI', sans-serif;
+
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 60px;
+  width: 100%;
+  background: #580480;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  z-index: 1000;
+}
+
+.logo {
+  margin-left: 1rem;
+}
+
+.hamburger {
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: block;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 60px;
+  width: 100%;
+  background: #580480;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 1000;
+}
+
+.user-dropdown {
+  position: relative;
+}
+
+.user-button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-button:hover {
+  background: #988fff;
+  border-radius: 5px;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background-color: #5145ba;
+  min-width: 150px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+  border-radius: 5px;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #988fff;
+}
+
+@media (max-width: 768px) {
+  .dropdown-content {
+    right: auto;
+    left: 0;
+    width: 100%;
+    border-radius: 0;
+    top: 100%;
+    background-color: #5145ba;
+  }
+
+  .dropdown-content a {
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.2rem;
+  }
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* styling for hero section */
+#hero-img {
+  max-width: 100%;
+  width: 400px;
+  height: auto;
+  display: block;
+  margin: 0 auto 2rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.hero-text h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #5145ba;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: #45a049;
+}
+
+.features {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.feature {
+  flex: 1 1 30%;
+  background: #f9f9f9;
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.feature img {
+  max-width: 100%;
+  width: 200px;
+  height: 200px;
+  margin-bottom: 1rem;
+}
+
+/* Contact Section */
+.contact {
+  background: #f9f9f9;
+  padding: 4rem 2rem;
+  text-align: center;
+  border-radius: 10px;
+  margin-top: 3rem;
+}
+
+.contact h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.contact p {
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-form .form-group input,
+.contact-form .form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.contact-form .btn {
+  background-color: #5145ba;
+  border: none;
+  cursor: pointer;
+}
+
+.contact-form .btn:hover {
+  background-color: #45a049;
+}
+
+/* Responsive media queries */
+@media (max-width: 768px) {
+  .contact {
+    padding: 3rem 1rem;
+  }
+}
+
+
+footer {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 2rem 0;
+  background-color: #f1f1f1;
+  font-size: 0.9rem;
+}
+
+/* responsive media queries */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .sidebar {
+    width: 200px;
+    position: fixed;
+    left: -200px;
+    top: 0;
+    transition: left 0.3s;
+    padding-top: 80px;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .content {
+    margin-left: 0;
+    padding-top: 100px;
+  }
+
+  .features {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .feature {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-text h1 {
+    font-size: 1.5rem;
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+  }
+
+  .btn {
+    padding: 0.6rem 1.2rem;
+  }
+}
+
+/* Styling for the sidebar */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: -200px;
+  width: 200px;
+  height: 100%;
+  background: #5145ba;
+  padding-top: 1rem;
+  transition: left 0.3s ease;
+}
+
+.sidebar nav a {
+  display: block;
+  color: #fff;
+  padding: 1rem;
+  text-decoration: none;
+}
+
+.sidebar nav a:hover {
+  background: #988fff;
+  transition: 0.25s;
+}
+
+.sidebar nav i {
+  padding: 0.5rem;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar a.active {
+  background-color: #988fff;
+}
+
+/* Styling for the image and text wrappers on the past papers and notes pages */
+.image-text-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.main-image {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+
+.sub-heading {
+  max-width: 600px;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: left;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .image-text-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .sub-heading {
+    text-align: center;
+  }
+}
+
+/* Styling for the card containers */
+.container {
+  padding: 15px 9%;
+  padding-bottom: 100px;
+}
+
+.container .heading {
+  text-align: center;
+  padding-bottom: 15px;
+  text-shadow: 0 5px 10px rgba(0, 0, 0, .2);
+  font-size: 50px;
+}
+
+.container .sub-heading {
+  text-align: center;
+  padding-bottom: 15px;
+  color: #333;
+  font-size: 20px;
+  text-transform: none;
+}
+
+.container .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 15px;
+}
+
+.container .box-container .box {
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .2);
+  border-radius: 5px;
+  background: #fff;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.container .box-container .box img {
+  height: 80px;
+}
+
+.container .box-container .box h3 {
+  color: #444;
+  font-size: 22px;
+  padding: 10px 0;
+}
+
+.container .box-container .box p {
+  color: #777;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.container .box-container .box .btn {
+  margin-top: 10px;
+  display: inline-block;
+  background-color: #5145ba;
+  color: #fff;
+  font-size: 17px;
+  border-radius: 5px;
+  padding: 8px 25px;
+}
+
+.container .box-container .box .btn:hover {
+  background-color: #45a049;
+}
+
+.container .box-container .box:hover {
+  box-shadow: 0 10px 15px rgba(0, 0, 0, .3);
+  transform: scale(1.03);
+}
+
+@media (max-width:768px) {
+  .container {
+    padding: 20px;
+  }
+}
+
+/* Styling for the modal popup window */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.modal.show {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #fff;
+  margin: 5% auto;
+  padding: 20px;
+  width: 90%;
+  max-width: 800px;
+  border-radius: 10px;
+  position: relative;
+  transform: translateY(-30px);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+
+.modal.show .modal-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #888;
+}
+.close:hover {
+  color: #333;
+}
+
+/* Styling for the grid in modal windows */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.grid-item {
+  background: #f9f9f9;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.grid-item:hover {
+  transform: translateY(-5px);
+}
+
+.grid-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.grid-item h3 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+}
+
+.grid-item .btn-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.grid-item .btn {
+  flex: 1;
+  margin: 0 2px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+
+/* Styling for the content */
+.content {
+  margin-top: 60px;
+  padding: 1rem;
+  flex: 1;
+}
+
+:where(.config-container, .quiz-container, .result-container) {
+  display: none;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.13);
+}
+
+/* Styling for the quiz container */
+.config-container {
+  display: block;
+  justify-content: center;
+  margin: 0 auto;
+  width: 415px;
+  padding: 25px;
+  text-align: center;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.13);
+}
+
+.config-container .config-title {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.config-option .category-options {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.config-container .config-option {
+  margin-top: 25px;
+}
+
+.config-container img {
+  width: 110px;
+}
+
+
+.config-option button {
+  padding: 12px;
+  font-size: 0.938rem;
+  font-weight: 500;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #988fff;
+  transition: 0.3s ease;
+}
+
+.config-option button.active {
+  color: #5145ba;
+  border-color: #5145ba;
+  background: #dfdafd;
+
+}
+
+.config-option button:hover,
+.quiz-content .answer-option:hover {
+  background: #dad5fd;
+}
+
+.question-options button {
+  flex: 1 1 10%;
+}
+
+.config-container .start-quiz-btn,
+.quiz-footer .next-question-btn,
+.result-container .try-again-btn {
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  margin-top: 30px;
+  font-weight: 500;
+  background: #5145ba;
+  padding: 13px 25px;
+  font-size: 1rem;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.config-container .start-quiz-btn:hover,
+.result-container .try-again-btn:hover {
+  background-color: #45a049;
+}
+
+/* Styling for the quiz UI */
+.quiz-container {
+  width: 400px;
+  margin: 0 auto;
+}
+
+.quiz-container img {
+  width: 110px;
+}
+
+.quiz-container .quiz-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 25px;
+  justify-content: space-between;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.09);
+}
+
+.quiz-header .quiz-title {
+  font-size: 1.43rem;
+  font-weight: 700;
+}
+
+.quiz-header .quiz-timer {
+  display: flex;
+  width: 70px;
+  color: #fff;
+  font-weight: 600;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: #32313c;
+  align-items: center;
+  gap: 5px;
+}
+
+.quiz-content {
+  padding: 20px 25px 25px;
+}
+
+.quiz-content .question-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.quiz-content .answer-options {
+  list-style: none;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.quiz-content .answer-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: #f3f1ff;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #b5acff;
+  transition: 0.3s ease;
+}
+
+.quiz-content .answer-option.correct {
+  border-color: #b7e1c1;
+  background: #d4edda;
+  color: #155724;
+}
+
+.quiz-content .answer-option.incorrect {
+  border-color: #f4bec3;
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.quiz-container .quiz-footer {
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #c6c6c6;
+}
+
+.quiz-footer .question-status {
+  font-weight: 500;
+}
+
+.quiz-footer .question-status b {
+  font-weight: 600;
+}
+
+.quiz-footer .next-question-btn {
+  display: inline-flex;
+  visibility: hidden;
+  gap: 5px;
+  align-items: center;
+  padding: 9px 17px;
+}
+
+.result-container {
+  text-align: center;
+  padding: 40px;
+  width: 410px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.13);
+  margin: 0 auto;
+}
+
+.result-container img {
+  width: 110px;
+}
+
+.result-container .result-title {
+  margin-top: 30px;
+}
+
+.result-container .result-message {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+.result-container .try-again-btn {
+  margin-top: 30px;
+  padding: 12px 20px;
+}
+
+/* Responsive media queries */
+@media (min-width: 768px) {
+  .hamburger {
+    display: none;
+  }
+
+  .sidebar {
+    left: 0;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .content {
+    margin-left: 250px;
+  }
+
+  /* responsiveness for the quiz container */
+  .config-container,
+  .quiz-container .quiz-content {
+    padding: 20px;
+  }
+
+  .quiz-content .answer-option {
+    padding: 12px 10px 12px 14px;
+    font-size: 1rem;
+  }
+
+  .config-container .question-options {
+    padding: 15px 15px;
+  }
+
+  .quiz-container .quiz-header,
+  .quiz-container .quiz-footer {
+    padding: 13px 20px;
+  }
+
+  .quiz-header .quiz-title,
+  .quiz-content .question-text {
+    font-size: 1.3rem;
+  }
+
+  .result-container {
+    padding: 40px 20px;
+  }
+
+  .result-container .result-title {
+    font-size: 1.4rem;
+  }
+}
+
+/* New Mobile Optimization: for screens smaller than 768px */
+@media (max-width: 767px) {
+  .sidebar {
+    width: 200px;
+    left: -200px;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  .quiz-container .quiz-header,
+  .quiz-container .quiz-footer {
+    padding: 10px 15px;
+    text-align: center;
+  }
+
+  .quiz-header .quiz-title,
+  .quiz-content .question-text {
+    font-size: 1.1rem;
+  }
+
+  .quiz-content .answer-option {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  .config-container,
+  .quiz-container .quiz-content {
+    padding: 15px;
+  }
+
+  .result-container {
+    padding: 30px 15px;
+    text-align: center;
+  }
+
+  .result-container .result-title {
+    font-size: 1.2rem;
+  }
+
+  button {
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 1rem;
+  }
+}
